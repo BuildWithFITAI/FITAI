@@ -115,6 +115,102 @@ footer{text-align:center;color:#71839f;font-size:12px;padding:35px 0}
  .hero h1{font-size:28px}
  .topbar{align-items:flex-start}
 }
+
+/* FITAI V5 - MOBILE RESPONSIVE */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+img, canvas, video {
+    max-width: 100%;
+}
+
+button, input, select, textarea {
+    max-width: 100%;
+    font-size: 16px;
+}
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .container,
+    .dashboard,
+    .main,
+    main {
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .grid,
+    .dashboard-grid,
+    .stats-grid,
+    .card-grid,
+    .cards,
+    .features-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .sidebar {
+        width: 100%;
+        position: relative;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    h1 {
+        font-size: clamp(25px, 7vw, 36px);
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    button {
+        min-height: 44px;
+    }
+
+    table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        padding: 8px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+}
+
 </style>
 </head>
 <body>
