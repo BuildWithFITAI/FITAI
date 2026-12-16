@@ -4,293 +4,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FITAI — Premium Wellness</title>
+<meta name="theme-color" content="#080e1d">
+<title>FITAI — Your Wellness Space</title>
 <style>
 :root{
-  --bg:#080e1d;--panel:#111c31;--panel2:#172640;
-  --blue:#398cff;--cyan:#42d9ff;--text:#f4f7ff;
-  --muted:#9aabc5;--line:#263752;--green:#49d6a2;
+ --bg:#080e1d;--panel:#111c31;--panel2:#172640;
+ --blue:#398cff;--cyan:#42d9ff;--text:#f4f7ff;
+ --muted:#9aabc5;--line:#263752;--green:#49d6a2;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input,select{font:inherit}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;width:100%;min-width:0;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit;max-width:100%}
+button{cursor:pointer}
 .app{display:flex;min-height:100vh}
 .sidebar{
  width:245px;position:fixed;inset:0 auto 0 0;background:#0b1426;
- border-right:1px solid var(--line);padding:25px 17px;z-index:5
+ border-right:1px solid var(--line);padding:22px 15px;z-index:5;
+ display:flex;flex-direction:column
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:1px;margin:5px 8px 35px}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px;margin:5px 8px 30px}
 .logo span{color:var(--cyan)}
-.nav-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin:25px 10px 10px}
+.nav-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin:15px 10px 10px}
+.nav{overflow-y:auto}
 .nav button{
- display:block;width:100%;padding:13px;margin:5px 0;border:0;
+ display:block;width:100%;padding:12px;margin:4px 0;border:0;
  border-radius:10px;background:transparent;color:var(--muted);
- text-align:left;cursor:pointer;transition:.2s
+ text-align:left;transition:.2s
 }
 .nav button:hover,.nav button.active{background:#193252;color:white}
 .nav button.active{border-left:3px solid var(--cyan)}
-.sidebar-bottom{position:absolute;bottom:25px;left:22px;color:var(--muted);font-size:12px}
-.main{margin-left:245px;width:calc(100% - 245px);padding:28px 4%;max-width:1550px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px}
+.sidebar-bottom{margin-top:auto;color:var(--muted);font-size:12px;padding:15px 8px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:27px 4%;max-width:1550px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px;gap:12px}
 small,.muted{color:var(--muted)}
-.avatar{background:#19385f;border:1px solid #315c91;padding:11px 15px;border-radius:30px;font-size:13px}
-.page{display:none;animation:fade .35s ease}
+.avatar{background:#19385f;border:1px solid #315c91;padding:10px 14px;border-radius:30px;font-size:13px}
+.page{display:none;animation:fade .3s ease}
 .page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 h1{font-size:30px;margin:0 0 9px}
-h2{font-size:19px;margin:0 0 16px}
+h2{font-size:19px;margin:0 0 14px}
 h3{font-size:16px;margin:0 0 8px}
 p{color:var(--muted);line-height:1.6}
 .hero{
  background:linear-gradient(120deg,#173d70,#142746 60%,#123b57);
- border:1px solid #315781;border-radius:22px;padding:32px;
- position:relative;overflow:hidden;margin-bottom:22px
+ border:1px solid #315781;border-radius:22px;padding:31px;
+ position:relative;overflow:hidden;margin-bottom:20px
 }
-.hero:after{
- content:"";position:absolute;width:220px;height:220px;right:5%;top:-40px;
- border-radius:50%;background:#43cfff20;filter:blur(5px)
-}
-.hero h1{font-size:34px;max-width:570px}
-.hero p{max-width:530px}
+.hero:after{content:"";position:absolute;width:220px;height:220px;right:5%;top:-40px;border-radius:50%;background:#43cfff20;filter:blur(5px)}
 .hero-content{position:relative;z-index:1}
-.btn{
- background:var(--blue);color:white;border:0;border-radius:10px;
- padding:12px 18px;font-weight:bold;cursor:pointer;transition:.2s
-}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.hero h1{font-size:34px;max-width:570px}
+.hero p{max-width:540px}
+.btn{background:var(--blue);color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:bold;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
 .btn.secondary{background:#203653;border:1px solid #3b5677}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:17px 0 22px}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{
- background:var(--panel);border:1px solid var(--line);
- border-radius:17px;padding:21px;min-width:0
-}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;min-width:0}
 .card:hover{border-color:#38577e}
 .stat{font-size:29px;font-weight:800;margin:13px 0 5px}
 .stat-label{font-size:12px;color:var(--muted)}
-.icon{font-size:25px;margin-bottom:12px}
-.pill{font-size:11px;color:#8de5ff;background:#173857;padding:6px 10px;border-radius:30px}
+.icon{font-size:25px;margin-bottom:11px}
+.pill{display:inline-block;font-size:11px;color:#8de5ff;background:#173857;padding:6px 10px;border-radius:30px}
 .progress{height:9px;background:#293951;border-radius:20px;overflow:hidden;margin:13px 0}
 .progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px;transition:width .4s}
-.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border:0}
 .item input{accent-color:var(--blue);width:17px;height:17px}
-label{display:block;color:var(--muted);font-size:13px;margin:14px 0 7px}
-input,select{background:#0b1528;border:1px solid var(--line);color:white;padding:12px;border-radius:9px}
-input:focus,select:focus{outline:1px solid var(--cyan)}
+label{display:block;color:var(--muted);font-size:13px;margin:13px 0 7px}
+input,select,textarea{background:#0b1528;border:1px solid var(--line);color:white;padding:12px;border-radius:9px;width:100%}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--cyan)}
+input[type=checkbox]{width:17px}
 .full{width:100%}
-.exercise p{font-size:13px}
-.chatbox{height:300px;overflow:auto;background:#0a1426;border:1px solid var(--line);border-radius:13px;padding:14px;margin:16px 0}
+.notice{border:1px solid #385578;background:#12243c;padding:13px;border-radius:11px;color:#b8cce7;font-size:13px;line-height:1.6}
+.chart{height:180px;display:flex;align-items:end;justify-content:space-around;gap:12px;padding:15px 5px 0}
+.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:8px}
+.bar{width:100%;max-width:38px;min-height:5px;background:linear-gradient(0deg,#2672dc,#49d7ff);border-radius:8px 8px 2px 2px}
+.bar-day{font-size:11px;color:var(--muted)}
+.chatbox{height:280px;overflow:auto;background:#0a1426;border:1px solid var(--line);border-radius:13px;padding:14px;margin:16px 0}
 .message{padding:11px 13px;border-radius:12px;margin:9px 0;max-width:85%;font-size:14px;line-height:1.5}
 .bot{background:#1a2c48;color:#edf5ff}
 .user{background:#174c8c;color:white;margin-left:auto}
 .chatrow{display:flex;gap:8px}
 .chatrow input{flex:1;min-width:0}
-.chart{height:190px;display:flex;align-items:end;justify-content:space-around;gap:13px;padding:15px 5px 0}
-.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:8px}
-.bar{width:100%;max-width:38px;min-height:5px;background:linear-gradient(0deg,#2672dc,#49d7ff);border-radius:8px 8px 2px 2px;transition:height .4s}
-.bar-day{font-size:11px;color:var(--muted)}
-.plan{position:relative;overflow:hidden}
-.plan.featured{border-color:#398cff;background:linear-gradient(150deg,#172e50,#111c31)}
-.plan-price{font-size:30px;font-weight:bold;margin:17px 0 5px}
+.recipe-card{display:flex;flex-direction:column;gap:9px}
+.recipe-card .btn{margin-top:auto}
+.recipe-icon{font-size:34px}
+.recipe-meta{font-size:12px;color:var(--muted)}
+.recipe-detail{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.recipe-detail.open{display:block}
+.recipe-detail li{color:var(--muted);line-height:1.8}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filter-row button{background:#172640;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:8px 13px}
+.filter-row button.active{background:#1c4e80;color:white;border-color:#398cff}
+.plan-price{font-size:27px;font-weight:bold;margin:15px 0}
 .plan ul{padding-left:18px;color:var(--muted);line-height:2}
 .plan .btn{width:100%;margin-top:10px}
+.featured{border-color:#398cff;background:linear-gradient(150deg,#172e50,#111c31)}
 .tag{display:inline-block;background:#1c4e80;color:#a8eaff;border-radius:20px;padding:6px 10px;font-size:11px}
-footer{text-align:center;color:#71839f;font-size:12px;padding:35px 0}
-.notice{border:1px solid #385578;background:#12243c;padding:13px;border-radius:11px;color:#b8cce7;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#71839f;font-size:12px;padding:32px 0}
+.overlay{
+ position:fixed;inset:0;background:#030813eF;z-index:20;
+ display:flex;align-items:center;justify-content:center;padding:15px;
+ overflow-y:auto
+}
+.onboard{width:100%;max-width:510px;background:#111c31;border:1px solid #315781;border-radius:22px;padding:27px}
+.onboard .logo{margin:0 0 20px}
+.onboard-step{display:none}
+.onboard-step.active{display:block}
+.step-dots{display:flex;gap:6px;margin:18px 0}
+.step-dots span{height:5px;flex:1;background:#293951;border-radius:10px}
+.step-dots span.done{background:var(--cyan)}
+.choice-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}
+.choice{padding:13px;border:1px solid var(--line);background:#0b1528;color:white;border-radius:10px;text-align:left}
+.choice.selected{border-color:var(--cyan);background:#173857}
+.onboard-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.hidden{display:none!important}
 @media(max-width:850px){
- .sidebar{width:100%;height:auto;position:relative;inset:auto;padding:14px;border-right:0;border-bottom:1px solid var(--line)}
- .logo{margin:0 5px 12px}
- .nav{display:flex;overflow-x:auto;gap:4px}
- .nav button{white-space:nowrap;width:auto;padding:10px}
- .nav-label,.sidebar-bottom{display:none}
  .app{display:block}
- .main{margin:0;width:100%;padding:22px 16px}
+ .sidebar{width:100%;height:auto;position:relative;inset:auto;padding:13px 12px;border:0;border-bottom:1px solid var(--line)}
+ .logo{font-size:25px;margin:0 5px 12px}
+ .nav{display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;overflow-y:hidden;padding-bottom:7px}
+ .nav button{flex:0 0 auto;width:auto;white-space:nowrap;padding:11px 13px;margin:0;min-height:43px}
+ .nav-label,.sidebar-bottom{display:none}
+ .main{width:100%;max-width:100%;margin:0;padding:20px 16px}
 }
 @media(max-width:560px){
- .grid,.grid.two{grid-template-columns:1fr}
+ .main{padding:17px 12px}
+ .topbar{align-items:center;flex-wrap:wrap;margin-bottom:19px}
  h1{font-size:26px}
- .hero{padding:23px}
- .hero h1{font-size:28px}
- .topbar{align-items:flex-start}
+ .hero{padding:22px 18px;border-radius:17px}
+ .hero h1{font-size:27px}
+ .grid,.grid.two{grid-template-columns:minmax(0,1fr);gap:12px}
+ .card{padding:17px}
+ .chatrow{flex-wrap:wrap}
+ .chatrow input,.chatrow button{width:100%}
+ .choice-list{grid-template-columns:1fr 1fr}
+ .onboard{padding:21px}
 }
-
-
-/* FITAI V5 - RESPONSIVE MOBILE DESIGN */
-
-html {
-    width: 100%;
-    overflow-x: hidden;
-    scroll-behavior: smooth;
-}
-
-body {
-    width: 100%;
-    min-width: 0;
-    overflow-x: hidden;
-}
-
-img, canvas, video {
-    max-width: 100%;
-}
-
-button, input, select {
-    font-size: 16px;
-    max-width: 100%;
-}
-
-@media (max-width: 850px) {
-    .app {
-        display: block;
-        width: 100%;
-    }
-
-    .sidebar {
-        width: 100%;
-        height: auto;
-        position: relative;
-        padding: 14px 12px;
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-    }
-
-    .logo {
-        font-size: 25px;
-        margin: 0 5px 12px;
-    }
-
-    .nav {
-        display: flex;
-        flex-wrap: nowrap;
-        gap: 6px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        padding-bottom: 8px;
-        scrollbar-width: thin;
-    }
-
-    .nav button {
-        flex: 0 0 auto;
-        width: auto;
-        white-space: nowrap;
-        padding: 11px 13px;
-        margin: 0;
-        min-height: 44px;
-    }
-
-    .nav-label,
-    .sidebar-bottom {
-        display: none;
-    }
-
-    .main {
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
-        padding: 22px 16px;
-    }
-}
-
-@media (max-width: 560px) {
-    .main {
-        padding: 18px 12px;
-    }
-
-    .topbar {
-        align-items: center;
-        flex-wrap: wrap;
-        margin-bottom: 20px;
-    }
-
-    .avatar {
-        padding: 9px 12px;
-    }
-
-    h1 {
-        font-size: 26px;
-    }
-
-    .hero {
-        padding: 22px 18px;
-        border-radius: 17px;
-    }
-
-    .hero h1 {
-        font-size: 27px;
-    }
-
-    .grid,
-    .grid.two {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
-    }
-
-    .card {
-        padding: 17px;
-        width: 100%;
-    }
-
-    .chatrow {
-        flex-wrap: wrap;
-    }
-
-    .chatrow input {
-        width: 100%;
-    }
-
-    .chatrow button {
-        width: 100%;
-    }
-
-    .item {
-        gap: 8px;
-    }
-
-    .chart {
-        gap: 7px;
-    }
-
-    .plan-price {
-        font-size: 27px;
-    }
-
-    footer {
-        padding: 25px 0;
-    }
-}
-
-@media (max-width: 360px) {
-    .main {
-        padding: 14px 9px;
-    }
-
-    .hero {
-        padding: 18px 14px;
-    }
-
-    .card {
-        padding: 14px;
-    }
+@media(max-width:360px){
+ .main{padding:14px 9px}
+ .hero{padding:18px 14px}
+ .card{padding:14px}
 }
 </style>
 </head>
 <body>
+
 <div class="app">
 <aside class="sidebar">
  <div class="logo">FIT<span>AI</span></div>
  <div class="nav-label">MAIN MENU</div>
  <nav class="nav">
   <button class="active" data-page="dashboard">⌂ Dashboard</button>
-  <button data-page="routine">◷ Daily routine</button>
+  <button data-page="routine">◷ Routine</button>
   <button data-page="movement">⚡ Movement</button>
   <button data-page="food">✦ Food guide</button>
+  <button data-page="kitchen">🍳 FITAI Kitchen</button>
   <button data-page="coach">✧ AI Coach</button>
   <button data-page="progress">▥ Progress</button>
   <button data-page="profile">◎ Profile</button>
   <button data-page="membership">◇ Membership</button>
  </nav>
- <div class="sidebar-bottom">FITAI V4.0<br><br>Designed for better everyday habits.</div>
+ <div class="sidebar-bottom">FITAI V6.0<br><br>Your wellness journey, your pace.</div>
 </aside>
 
 <main class="main">
@@ -299,23 +176,25 @@ button, input, select {
   <small id="today"></small>
   <div style="font-weight:bold;margin-top:5px">Your personal wellness space</div>
  </div>
- <div class="avatar" id="avatar">👤 Guest</div>
+ <div style="display:flex;gap:8px;align-items:center">
+  <button class="btn secondary" onclick="openOnboarding()" style="padding:9px 11px">Personalise</button>
+  <div class="avatar" id="avatar">👤 Guest</div>
+ </div>
 </header>
 
-<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
  <div class="hero">
   <div class="hero-content">
-   <span class="pill">FITAI PREMIUM EXPERIENCE</span>
+   <span class="pill">WELCOME TO FITAI V6</span>
    <h1 id="welcome">A better day starts with small steps.</h1>
-   <p>Your wellness journey is yours. Build healthy habits, enjoy movement and find your balance.</p>
+   <p>Build healthy habits, enjoy movement, discover balanced meals and make time for rest.</p>
    <button class="btn" onclick="showPage('routine')">Explore my routine →</button>
   </div>
  </div>
  <div class="grid">
   <div class="card"><div class="icon">✓</div><div class="muted">Today's habits</div><div class="stat" id="habitStat">0/4</div><div class="stat-label">Completed habits</div></div>
   <div class="card"><div class="icon">🔥</div><div class="muted">Active days</div><div class="stat" id="dayStat">0</div><div class="stat-label">Days recorded</div></div>
-  <div class="card"><div class="icon">🌟</div><div class="muted">Current focus</div><div class="stat" style="font-size:19px" id="focusStat">Healthy habits</div><div class="stat-label">Your personal focus</div></div>
+  <div class="card"><div class="icon">🌟</div><div class="muted">Current focus</div><div class="stat" style="font-size:18px" id="focusStat">Healthy habits</div><div class="stat-label">Your personal focus</div></div>
  </div>
  <div class="grid two">
   <div class="card">
@@ -327,7 +206,7 @@ button, input, select {
   <div class="card">
    <h2>Your weekly activity</h2>
    <div class="chart" id="miniChart"></div>
-   <p class="muted">A simple view of your recorded habits.</p>
+   <p>A simple view of your recorded habits.</p>
   </div>
  </div>
  <div class="card">
@@ -337,48 +216,91 @@ button, input, select {
  </div>
 </section>
 
-<!-- ROUTINE -->
 <section class="page" id="routine">
- <h1>Daily routine</h1><p>A flexible routine to help organise your day.</p>
- <div class="card">
-  <div class="item"><span>☀️ Wake up and get ready</span><span class="pill">Morning</span></div>
-  <div class="item"><span>🥣 Enjoy breakfast and water</span><span class="pill">Morning</span></div>
-  <div class="item"><span>📚 Focus on school or work</span><span class="pill">Daytime</span></div>
-  <div class="item"><span>⚽ Enjoy movement or outdoor time</span><span class="pill">Afternoon</span></div>
-  <div class="item"><span>🍽️ Have a balanced meal</span><span class="pill">Evening</span></div>
-  <div class="item"><span>🌙 Relax and prepare for sleep</span><span class="pill">Night</span></div>
- </div>
- <div class="notice" style="margin-top:17px">Your routine should fit your life. Adjust it whenever you need to.</div>
-</section>
-
-<!-- MOVEMENT -->
-<section class="page" id="movement">
- <h1>Movement library</h1><p>Explore activities and choose what you enjoy.</p>
+ <h1>Your daily routine</h1>
+ <p>A flexible routine that you can adjust to your day.</p>
+ <div class="notice" id="routineGreeting">Your routine is a guide, not a strict timetable. Make it work for you.</div>
  <div class="grid two">
-  <div class="card exercise"><div class="icon">🚶</div><h3>Walking</h3><p>Enjoy fresh air and a relaxed walk.</p><span class="pill">Everyday activity</span></div>
-  <div class="card exercise"><div class="icon">⚽</div><h3>Football</h3><p>Practise skills and play with friends.</p><span class="pill">Sports</span></div>
-  <div class="card exercise"><div class="icon">🚴</div><h3>Cycling</h3><p>Enjoy a safe bike ride outdoors.</p><span class="pill">Outdoor activity</span></div>
-  <div class="card exercise"><div class="icon">🧘</div><h3>Stretching</h3><p>Try gentle stretches and comfortable movement.</p><span class="pill">Gentle activity</span></div>
-  <div class="card exercise"><div class="icon">🏊</div><h3>Swimming</h3><p>Enjoy swimming in a supervised safe place.</p><span class="pill">Water activity</span></div>
-  <div class="card exercise"><div class="icon">💃</div><h3>Dancing</h3><p>Enjoy music and move in your own way.</p><span class="pill">Fun activity</span></div>
+  <div class="card"><div class="icon">☀️</div><h3>Morning</h3><p>Wake up, get ready, enjoy breakfast and prepare for the day.</p></div>
+  <div class="card"><div class="icon">📚</div><h3>Daytime</h3><p>Focus on school or work. Take comfortable breaks when needed.</p></div>
+  <div class="card"><div class="icon">⚽</div><h3>Afternoon</h3><p>Enjoy a hobby, outdoor time or movement you like.</p></div>
+  <div class="card"><div class="icon">🌙</div><h3>Evening</h3><p>Enjoy dinner, relax and prepare for a restful night.</p></div>
+ </div>
+ <div class="card">
+  <h2>My daily reminders</h2>
+  <div id="routineHabits"></div>
  </div>
 </section>
 
-<!-- FOOD -->
+<section class="page" id="movement">
+ <h1>Movement library</h1><p>Choose activities that feel enjoyable and comfortable.</p>
+ <div class="grid two">
+  <div class="card"><div class="icon">🚶</div><h3>Walking</h3><p>Enjoy fresh air and a relaxed walk.</p><span class="pill">Everyday activity</span></div>
+  <div class="card"><div class="icon">⚽</div><h3>Football</h3><p>Practise skills and play with friends.</p><span class="pill">Sports</span></div>
+  <div class="card"><div class="icon">🚴</div><h3>Cycling</h3><p>Enjoy a safe bike ride outdoors.</p><span class="pill">Outdoor activity</span></div>
+  <div class="card"><div class="icon">🧘</div><h3>Stretching</h3><p>Try gentle stretches and comfortable movement.</p><span class="pill">Gentle activity</span></div>
+  <div class="card"><div class="icon">🏊</div><h3>Swimming</h3><p>Enjoy swimming in a supervised safe place.</p><span class="pill">Water activity</span></div>
+  <div class="card"><div class="icon">💃</div><h3>Dancing</h3><p>Enjoy music and move in your own way.</p><span class="pill">Fun activity</span></div>
+ </div>
+ <div class="notice">Take breaks, stay comfortable and choose safe places for activities.</div>
+</section>
+
 <section class="page" id="food">
- <h1>Balanced food guide</h1><p>Discover the different foods that support your body and everyday energy.</p>
+ <h1>Balanced food guide</h1>
+ <p>Discover a variety of foods that support everyday energy and wellbeing.</p>
  <div class="grid two">
   <div class="card"><div class="icon">🥦</div><h3>Fruit and vegetables</h3><p>Enjoy different colours and varieties.</p></div>
-  <div class="card"><div class="icon">🍚</div><h3>Grains and carbohydrates</h3><p>Rice, bread and oats provide energy.</p></div>
-  <div class="card"><div class="icon">🥚</div><h3>Protein foods</h3><p>Eggs, beans, fish and lentils support growth.</p></div>
+  <div class="card"><div class="icon">🍚</div><h3>Grains and carbohydrates</h3><p>Rice, bread, oats and other grains provide energy.</p></div>
+  <div class="card"><div class="icon">🥚</div><h3>Protein foods</h3><p>Eggs, beans, fish and lentils support growth and everyday needs.</p></div>
   <div class="card"><div class="icon">🥛</div><h3>Calcium-rich foods</h3><p>Milk, yoghurt and suitable alternatives support bones.</p></div>
  </div>
- <div class="card"><h2>FITAI food reminder</h2><p>Enjoy a variety of foods, eat regularly, drink water and listen to your body's needs. Food is not something to feel guilty about.</p></div>
+ <div class="card">
+  <h2>Some meal ideas</h2>
+  <div class="item"><span>🍳 Breakfast</span><span class="muted">Eggs, bread and fruit</span></div>
+  <div class="item"><span>🍚 Lunch</span><span class="muted">Rice, vegetables and fish</span></div>
+  <div class="item"><span>🍎 Snack</span><span class="muted">Fruit or yoghurt</span></div>
+  <div class="item"><span>🥘 Dinner</span><span class="muted">Chapati, lentils and vegetables</span></div>
+  <p>These are just examples. Enjoy foods that suit your preferences, culture and needs.</p>
+ </div>
+ <div class="notice" style="margin-top:15px">Food is not something to feel guilty about. Enjoy variety, eat regularly and listen to your body's needs.</div>
 </section>
 
-<!-- AI COACH -->
+<section class="page" id="kitchen">
+ <h1>🍳 FITAI Kitchen</h1>
+ <p>Discover simple recipe ideas for different parts of your day.</p>
+ <div class="notice">Recipe information is for general inspiration. Check ingredients and allergy information before cooking. Ask an adult for help with hot appliances and sharp tools.</div>
+ <div class="filter-row" id="recipeFilters">
+  <button class="active" data-filter="All">All</button>
+  <button data-filter="Breakfast">Breakfast</button>
+  <button data-filter="Lunch">Lunch</button>
+  <button data-filter="Dinner">Dinner</button>
+  <button data-filter="Snack">Snacks</button>
+  <button data-filter="Vegetarian">Vegetarian</button>
+ </div>
+ <div class="grid two" id="recipeGrid"></div>
+ <div class="card">
+  <h2>📅 Weekly meal idea planner</h2>
+  <p>Choose a recipe idea for a day. This planner is flexible and can be changed anytime.</p>
+  <label for="plannerDay">Choose a day</label>
+  <select id="plannerDay">
+   <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+   <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+  </select>
+  <label for="plannerRecipe">Choose a recipe</label>
+  <select id="plannerRecipe"></select>
+  <button class="btn" onclick="saveMealPlan()" style="margin-top:12px">Add to my planner</button>
+  <div id="plannerList" style="margin-top:15px"></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h2>🛒 Shopping ingredient list</h2>
+  <p>Ingredients from your selected planner recipes appear here.</p>
+  <div id="shoppingList"></div>
+ </div>
+ <p class="muted">FITAI Kitchen is available as a basic recipe experience in this prototype. Extra Plus recipe collections are planned, but membership payments are not active.</p>
+</section>
+
 <section class="page" id="coach">
- <h1>FITAI Coach</h1><p>A friendly assistant for everyday wellness questions.</p>
+ <h1>FITAI Coach</h1><p>A friendly demo assistant for everyday wellness questions.</p>
  <div class="card">
   <span class="pill">DEMO VERSION</span>
   <div class="chatbox" id="chatbox">
@@ -388,11 +310,10 @@ button, input, select {
    <input id="chatInput" placeholder="Ask your coach..." maxlength="250">
    <button class="btn" onclick="sendMessage()">Send</button>
   </div>
-  <p class="muted">This version uses prepared demo responses. It is not connected to a real AI model yet.</p>
+  <p class="muted">This version uses prepared responses. It is not connected to a real AI model yet.</p>
  </div>
 </section>
 
-<!-- PROGRESS -->
 <section class="page" id="progress">
  <h1>Progress centre</h1><p>Celebrate the habits you build over time.</p>
  <div class="grid two">
@@ -402,87 +323,142 @@ button, input, select {
  <div class="card">
   <h2>Weekly activity chart</h2>
   <div class="chart" id="bigChart"></div>
-  <p class="muted">Bars show the number of habits recorded each day on this device.</p>
+  <p>Bars show the number of habits recorded each day on this device.</p>
  </div>
- <div class="card" style="margin-top:17px">
+ <div class="card" style="margin-top:16px">
   <h2>Last seven days</h2>
   <div id="weekList"></div>
  </div>
 </section>
 
-<!-- PROFILE -->
 <section class="page" id="profile">
  <h1>Your profile</h1><p>Personalise your FITAI experience.</p>
  <div class="card">
   <div class="icon">👤</div>
   <label for="profileName">Display name</label>
-  <input class="full" id="profileName" placeholder="Your name" maxlength="30">
+  <input id="profileName" placeholder="Your name" maxlength="30">
+  <label for="profileLanguage">Language preference</label>
+  <select id="profileLanguage">
+   <option value="en">English</option>
+   <option value="ar">العربية</option>
+   <option value="ml">മലയാളം</option>
+   <option value="hi">हिन्दी</option>
+  </select>
+  <label for="profileAge">Age range</label>
+  <select id="profileAge">
+   <option value="13-17">13–17</option>
+   <option value="18-24">18–24</option>
+   <option value="25-34">25–34</option>
+   <option value="35+">35+</option>
+  </select>
   <label for="profileFocus">Wellness focus</label>
-  <select class="full" id="profileFocus">
+  <select id="profileFocus">
    <option>Healthy habits</option>
    <option>Enjoying movement</option>
    <option>Better daily routine</option>
    <option>Balanced nutrition</option>
    <option>Rest and recovery</option>
   </select>
-  <br><br><button class="btn" onclick="saveProfile()">Save profile</button>
-  <p class="muted" id="profileMessage"></p>
+  <button class="btn" onclick="saveProfile()" style="margin-top:17px">Save profile</button>
+  <p id="profileMessage"></p>
  </div>
- <div class="notice" style="margin-top:17px">Your profile is saved locally in this browser. This prototype does not have online accounts.</div>
+ <div class="notice" style="margin-top:15px">Your profile is stored only in this browser on this device. This prototype has no online accounts or cloud storage. Avoid entering private information.</div>
+ <button class="btn secondary" onclick="openOnboarding()" style="margin-top:14px">Open welcome setup</button>
 </section>
 
-<!-- MEMBERSHIP -->
 <section class="page" id="membership">
  <h1>FITAI Membership</h1>
- <p>Start free. Upgrade only when you're ready.</p>
- <div class="notice">Membership plans are previews. No payments, subscriptions or billing are active in this version.</div>
+ <p>Start free. Optional upgrades may come in the future.</p>
+ <div class="notice">These plans are previews. No payments, subscriptions or billing are active in this version.</div>
  <div class="grid">
   <div class="card plan">
    <span class="pill">FOREVER FREE</span>
-   <h2 style="margin-top:17px">Free</h2>
+   <h2 style="margin-top:16px">Free</h2>
    <div class="plan-price">$0</div>
-   <p>Essential wellness tools for everyone.</p>
-   <ul>
-    <li>Daily habit checklist</li>
-    <li>Movement library</li>
-    <li>Balanced food guide</li>
-    <li>Basic progress tracking</li>
-    <li>Demo coach</li>
-   </ul>
+   <p>Essential wellness tools.</p>
+   <ul><li>Daily habit checklist</li><li>Movement library</li><li>Balanced food guide</li><li>Basic recipe ideas</li><li>Progress tracking</li><li>Demo coach</li></ul>
    <button class="btn secondary" disabled>Current plan</button>
   </div>
   <div class="card plan featured">
-   <span class="tag">POPULAR PREVIEW</span>
-   <h2 style="margin-top:17px">Plus</h2>
+   <span class="tag">PLUS PREVIEW</span>
+   <h2 style="margin-top:16px">Plus</h2>
    <div class="plan-price">Coming soon</div>
-   <p>More personalisation and extra tools.</p>
-   <ul>
-    <li>Everything in Free</li>
-    <li>Extra customisation</li>
-    <li>More progress insights</li>
-    <li>Additional routine tools</li>
-   </ul>
+   <p>More variety and convenience.</p>
+   <ul><li>Everything in Free</li><li>Extra recipe collections</li><li>More meal planning tools</li><li>Extra customisation</li><li>Additional routine ideas</li></ul>
    <button class="btn" onclick="comingSoon()">Coming soon</button>
   </div>
   <div class="card plan">
-   <span class="pill">ADVANCED PREVIEW</span>
-   <h2 style="margin-top:17px">Pro</h2>
+   <span class="pill">PRO PREVIEW</span>
+   <h2 style="margin-top:16px">Pro</h2>
    <div class="plan-price">Coming soon</div>
-   <p>Advanced features for a personalised experience.</p>
-   <ul>
-    <li>Everything in Plus</li>
-    <li>Advanced insights</li>
-    <li>More personalisation</li>
-    <li>Future AI features</li>
-   </ul>
+   <p>More tools for a personalised experience.</p>
+   <ul><li>Everything in Plus</li><li>Advanced habit insights</li><li>More personalisation</li><li>Future AI features</li></ul>
    <button class="btn secondary" onclick="comingSoon()">Coming soon</button>
   </div>
  </div>
- <p class="muted">The Free experience is designed to remain useful without requiring an upgrade.</p>
+ <p class="muted">The Free experience will remain useful without requiring an upgrade.</p>
 </section>
 
 <footer>FITAI © 2026 · Your wellness journey, your pace.</footer>
 </main>
+</div>
+
+<!-- WELCOME SETUP -->
+<div class="overlay hidden" id="onboarding">
+ <div class="onboard">
+  <div class="logo">FIT<span>AI</span></div>
+  <div class="step-dots" id="stepDots"><span class="done"></span><span></span><span></span><span></span></div>
+
+  <div class="onboard-step active" data-step="0">
+   <span class="pill">WELCOME TO FITAI V6</span>
+   <h1 style="margin-top:17px">Let's personalise your space.</h1>
+   <p>First, choose the language you prefer.</p>
+   <label for="setupLanguage">Your language</label>
+   <select id="setupLanguage">
+    <option value="en">English</option>
+    <option value="ar">العربية</option>
+    <option value="ml">മലയാളം</option>
+    <option value="hi">हिन्दी</option>
+   </select>
+  </div>
+
+  <div class="onboard-step" data-step="1">
+   <h1>What should we call you?</h1>
+   <p>Choose a display name. You can change it later.</p>
+   <label for="setupName">Display name</label>
+   <input id="setupName" maxlength="30" placeholder="Enter a display name">
+  </div>
+
+  <div class="onboard-step" data-step="2">
+   <h1>Choose your age range.</h1>
+   <p>This helps FITAI keep its general suggestions age-appropriate.</p>
+   <label for="setupAge">Age range</label>
+   <select id="setupAge">
+    <option value="13-17">13–17</option>
+    <option value="18-24">18–24</option>
+    <option value="25-34">25–34</option>
+    <option value="35+">35+</option>
+   </select>
+  </div>
+
+  <div class="onboard-step" data-step="3">
+   <h1>What would you like to focus on?</h1>
+   <p>Pick the area that interests you most.</p>
+   <div class="choice-list" id="focusChoices">
+    <button class="choice selected" data-focus="Healthy habits">🌟 Healthy habits</button>
+    <button class="choice" data-focus="Enjoying movement">⚽ Enjoying movement</button>
+    <button class="choice" data-focus="Better daily routine">📅 Daily routine</button>
+    <button class="choice" data-focus="Balanced nutrition">🥗 Balanced nutrition</button>
+    <button class="choice" data-focus="Rest and recovery">🌙 Rest and recovery</button>
+   </div>
+  </div>
+
+  <div class="onboard-actions">
+   <button class="btn secondary" id="setupBack" onclick="setupBack()">Back</button>
+   <button class="btn" id="setupNext" onclick="setupNext()">Continue →</button>
+  </div>
+  <p class="muted" style="font-size:11px">Your setup is saved locally on this device. No online account is created.</p>
+ </div>
 </div>
 
 <script>
@@ -493,6 +469,17 @@ const habits=[
  "Make time to rest"
 ];
 
+const recipes=[
+ {id:"r1",name:"Egg and toast breakfast",category:"Breakfast",icon:"🍳",vegetarian:true,ingredients:["Eggs","Bread","Tomato","Fruit"],allergens:"Egg, wheat/gluten. Check bread ingredients.",steps:["Prepare the ingredients.","Cook the egg with adult supervision if needed.","Serve with toast, tomato and fruit."]},
+ {id:"r2",name:"Yoghurt fruit bowl",category:"Breakfast",icon:"🥣",vegetarian:true,ingredients:["Yoghurt","Banana","Berries","Oats"],allergens:"Milk/dairy; oats may contain traces of gluten.",steps:["Add yoghurt to a bowl.","Wash and prepare the fruit.","Add fruit and oats on top."]},
+ {id:"r3",name:"Vegetable rice bowl",category:"Lunch",icon:"🍚",vegetarian:true,ingredients:["Cooked rice","Carrots","Peas","Sweetcorn"],allergens:"Check packaged ingredients and seasonings.",steps:["Prepare the vegetables.","Cook until tender.","Serve with cooked rice."]},
+ {id:"r4",name:"Lentil and vegetable soup",category:"Dinner",icon:"🥘",vegetarian:true,ingredients:["Lentils","Carrots","Tomatoes","Onion"],allergens:"Check stock and seasoning labels.",steps:["Rinse the lentils.","Cook lentils and vegetables until soft.","Season to taste and serve."]},
+ {id:"r5",name:"Fish and rice plate",category:"Lunch",icon:"🐟",vegetarian:false,ingredients:["Fish fillet","Rice","Vegetables","Lemon"],allergens:"Fish. Check for bones and prepare safely.",steps:["Prepare the vegetables.","Cook the fish thoroughly.","Serve with rice and vegetables."]},
+ {id:"r6",name:"Banana oat snack",category:"Snack",icon:"🍌",vegetarian:true,ingredients:["Banana","Oats","Yoghurt"],allergens:"Milk/dairy; check oats for cross-contact.",steps:["Slice the banana.","Add oats and yoghurt.","Mix and enjoy."]},
+ {id:"r7",name:"Chickpea salad",category:"Lunch",icon:"🥗",vegetarian:true,ingredients:["Chickpeas","Cucumber","Tomato","Lemon"],allergens:"Check canned chickpea and dressing labels.",steps:["Rinse the chickpeas.","Wash and chop the vegetables.","Mix together with lemon juice."]},
+ {id:"r8",name:"Vegetable chapati wrap",category:"Dinner",icon:"🌯",vegetarian:true,ingredients:["Chapati","Vegetables","Yoghurt","Herbs"],allergens:"Wheat/gluten; milk/dairy if using yoghurt.",steps:["Wash and prepare vegetables.","Place vegetables inside the chapati.","Add yoghurt and herbs, then fold."]}
+];
+
 function keyDate(d=new Date()){
  return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
 }
@@ -500,9 +487,16 @@ function read(key,fallback){
  try{return JSON.parse(localStorage.getItem(key))??fallback}
  catch(e){return fallback}
 }
+function store(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value))}
+ catch(e){console.warn("Local storage unavailable")}
+}
 let completed=read("fitai-habits-"+keyDate(),[]);
 let history=read("fitai-history",[]);
-let profile=read("fitai-profile",{name:"Guest",focus:"Healthy habits"});
+let profile=read("fitai-profile",{name:"Guest",focus:"Healthy habits",language:"en",age:"13-17"});
+let mealPlan=read("fitai-meal-plan",{});
+let selectedFocus=profile.focus||"Healthy habits";
+let setupStep=0;
 
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
@@ -514,10 +508,10 @@ document.querySelectorAll(".nav button").forEach(b=>{
 });
 
 function saveHabits(){
- localStorage.setItem("fitai-habits-"+keyDate(),JSON.stringify(completed));
+ store("fitai-habits-"+keyDate(),completed);
  if(completed.length&&!history.includes(keyDate()))history.push(keyDate());
  if(!completed.length)history=history.filter(x=>x!==keyDate());
- localStorage.setItem("fitai-history",JSON.stringify(history));
+ store("fitai-history",history);
  render();
 }
 function toggleHabit(i,on){
@@ -531,9 +525,8 @@ function makeChart(){
  return Array.from({length:7},(_,i)=>{
   let d=new Date();d.setDate(d.getDate()-(6-i));
   let count=getCount(keyDate(d));
-  let height=count/4*100;
   return `<div class="bar-wrap">
-   <div class="bar" title="${count} habits" style="height:${height}%"></div>
+   <div class="bar" title="${count} habits" style="height:${count/4*100}%"></div>
    <span class="bar-day">${d.toLocaleDateString(undefined,{weekday:"short"})}</span>
   </div>`;
  }).join("");
@@ -548,6 +541,7 @@ function render(){
    </label>
    <span class="muted">${completed.includes(i)?"Done":"Today"}</span>
   </div>`).join("");
+ document.getElementById("routineHabits").innerHTML=habits.map(h=>`<div class="item"><span>${h}</span><span class="pill">Reminder</span></div>`).join("");
  document.getElementById("habitStat").textContent=n+"/4";
  document.getElementById("progressStat").textContent=n+"/4";
  document.getElementById("habitBar").style.width=pct+"%";
@@ -559,30 +553,161 @@ function render(){
  document.getElementById("bigChart").innerHTML=makeChart();
  document.getElementById("weekList").innerHTML=Array.from({length:7},(_,i)=>{
   let d=new Date();d.setDate(d.getDate()-(6-i));
-  let date=keyDate(d),count=getCount(date);
-  return `<div class="item"><span>${d.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"})}</span><span class="pill">${count}/4 habits</span></div>`;
+  return `<div class="item"><span>${d.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"})}</span><span class="pill">${getCount(keyDate(d))}/4 habits</span></div>`;
  }).join("");
 }
 function applyProfile(){
  let name=profile.name||"Guest";
  document.getElementById("avatar").textContent="👤 "+name;
  document.getElementById("welcome").textContent=name==="Guest"?"A better day starts with small steps.":"Welcome back, "+name+". Let's make today count.";
- document.getElementById("focusStat").textContent=profile.focus;
+ document.getElementById("focusStat").textContent=profile.focus||"Healthy habits";
  document.getElementById("profileName").value=name==="Guest"?"":name;
- document.getElementById("profileFocus").value=profile.focus;
+ document.getElementById("profileFocus").value=profile.focus||"Healthy habits";
+ document.getElementById("profileLanguage").value=profile.language||"en";
+ document.getElementById("profileAge").value=profile.age||"13-17";
 }
 function saveProfile(){
  profile={
   name:document.getElementById("profileName").value.trim()||"Guest",
-  focus:document.getElementById("profileFocus").value
+  focus:document.getElementById("profileFocus").value,
+  language:document.getElementById("profileLanguage").value,
+  age:document.getElementById("profileAge").value
  };
- localStorage.setItem("fitai-profile",JSON.stringify(profile));
+ store("fitai-profile",profile);
  applyProfile();
  document.getElementById("profileMessage").textContent="Your profile has been saved on this device.";
 }
 function comingSoon(){
- alert("This membership feature is coming in a future FITAI version. No payment has been taken.");
+ alert("This membership feature is planned for a future FITAI version. No payment has been taken.");
 }
+
+/* ONBOARDING */
+function openOnboarding(){
+ setupStep=0;
+ document.getElementById("setupLanguage").value=profile.language||"en";
+ document.getElementById("setupName").value=profile.name==="Guest"?"":profile.name||"";
+ document.getElementById("setupAge").value=profile.age||"13-17";
+ selectedFocus=profile.focus||"Healthy habits";
+ updateFocusChoices();
+ updateSetup();
+ document.getElementById("onboarding").classList.remove("hidden");
+}
+function updateFocusChoices(){
+ document.querySelectorAll("#focusChoices .choice").forEach(b=>{
+  b.classList.toggle("selected",b.dataset.focus===selectedFocus);
+ });
+}
+document.querySelectorAll("#focusChoices .choice").forEach(b=>{
+ b.addEventListener("click",()=>{
+  selectedFocus=b.dataset.focus;
+  updateFocusChoices();
+ });
+});
+function updateSetup(){
+ document.querySelectorAll(".onboard-step").forEach(s=>{
+  s.classList.toggle("active",Number(s.dataset.step)===setupStep);
+ });
+ document.querySelectorAll("#stepDots span").forEach((s,i)=>{
+  s.classList.toggle("done",i<=setupStep);
+ });
+ document.getElementById("setupBack").style.visibility=setupStep===0?"hidden":"visible";
+ document.getElementById("setupNext").textContent=setupStep===3?"Finish ✓":"Continue →";
+}
+function setupBack(){
+ if(setupStep>0){setupStep--;updateSetup();}
+}
+function setupNext(){
+ if(setupStep===1&&!document.getElementById("setupName").value.trim()){
+  alert("Please enter a display name, or use Guest.");
+  document.getElementById("setupName").value="Guest";
+ }
+ if(setupStep<3){setupStep++;updateSetup();return;}
+ profile={
+  name:document.getElementById("setupName").value.trim()||"Guest",
+  language:document.getElementById("setupLanguage").value,
+  age:document.getElementById("setupAge").value,
+  focus:selectedFocus
+ };
+ store("fitai-profile",profile);
+ applyProfile();
+ document.getElementById("profileMessage").textContent="Your setup has been saved on this device.";
+ document.getElementById("onboarding").classList.add("hidden");
+}
+document.getElementById("onboarding").addEventListener("click",e=>{
+ if(e.target.id==="onboarding")e.stopPropagation();
+});
+
+/* KITCHEN */
+function renderRecipes(filter="All"){
+ const list=filter==="All"?recipes:recipes.filter(r=>
+  filter==="Vegetarian"?r.vegetarian:r.category===filter
+ );
+ document.getElementById("recipeGrid").innerHTML=list.map(r=>`
+  <div class="card recipe-card">
+   <div class="recipe-icon">${r.icon}</div>
+   <span class="pill">${r.category}${r.vegetarian?" · Vegetarian":""}</span>
+   <h3>${r.name}</h3>
+   <div class="recipe-meta">Ingredients: ${r.ingredients.length}</div>
+   <button class="btn secondary" onclick="toggleRecipe('${r.id}')">View recipe</button>
+   <div class="recipe-detail" id="detail-${r.id}">
+    <h3>Ingredients</h3>
+    <ul>${r.ingredients.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <h3>How to prepare</h3>
+    <ol>${r.steps.map(x=>`<li>${x}</li>`).join("")}</ol>
+    <p><strong>Allergen information:</strong> ${r.allergens}</p>
+    <button class="btn" onclick="chooseRecipe('${r.id}')">Add to planner</button>
+   </div>
+  </div>`).join("");
+}
+function toggleRecipe(id){
+ document.getElementById("detail-"+id).classList.toggle("open");
+}
+function chooseRecipe(id){
+ document.getElementById("plannerRecipe").value=id;
+ document.getElementById("plannerDay").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function renderPlannerOptions(){
+ document.getElementById("plannerRecipe").innerHTML=recipes.map(r=>
+  `<option value="${r.id}">${r.name}</option>`
+ ).join("");
+}
+function saveMealPlan(){
+ const day=document.getElementById("plannerDay").value;
+ const id=document.getElementById("plannerRecipe").value;
+ mealPlan[day]=id;
+ store("fitai-meal-plan",mealPlan);
+ renderMealPlan();
+}
+function renderMealPlan(){
+ const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+ const entries=days.filter(d=>mealPlan[d]);
+ document.getElementById("plannerList").innerHTML=entries.length?
+  entries.map(d=>{
+   const r=recipes.find(x=>x.id===mealPlan[d]);
+   return `<div class="item"><span><strong>${d}</strong><br><span class="muted">${r?r.name:"Recipe"}</span></span><button class="btn secondary" onclick="removeMeal('${d}')">Remove</button></div>`;
+  }).join(""):"<p class='muted'>Your weekly planner is empty. Add a recipe to get started.</p>";
+ const ingredients=[...new Set(entries.flatMap(d=>{
+  const r=recipes.find(x=>x.id===mealPlan[d]);
+  return r?r.ingredients:[];
+ }))];
+ document.getElementById("shoppingList").innerHTML=ingredients.length?
+  ingredients.map(x=>`<div class="item"><label style="margin:0;display:flex;align-items:center;gap:10px;color:white"><input type="checkbox">${x}</label></div>`).join("")
+  :"<p class='muted'>Your ingredient list will appear here.</p>";
+}
+function removeMeal(day){
+ delete mealPlan[day];
+ store("fitai-meal-plan",mealPlan);
+ renderMealPlan();
+}
+document.querySelectorAll("#recipeFilters button").forEach(b=>{
+ b.addEventListener("click",()=>{
+  document.querySelectorAll("#recipeFilters button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  renderRecipes(b.dataset.filter);
+ });
+});
+
+/* DEMO COACH */
 function sendMessage(){
  let input=document.getElementById("chatInput");
  let value=input.value.trim();
@@ -591,9 +716,9 @@ function sendMessage(){
  let user=document.createElement("div");
  user.className="message user";user.textContent=value;box.appendChild(user);
  let q=value.toLowerCase();
- let answer="Try one small, realistic habit at a time. Remember that rest and balance matter too.";
- if(/food|eat|meal|nutrition/.test(q))
-  answer="Enjoy a variety of foods, including fruit, vegetables, grains and protein foods. Eating regularly helps support your everyday needs.";
+ let answer="Try one small, realistic habit at a time. Rest and balance matter too.";
+ if(/food|eat|meal|nutrition|recipe/.test(q))
+  answer="Enjoy a variety of foods, including fruit, vegetables, grains and protein foods. FITAI Kitchen has some simple recipe ideas to explore.";
  else if(/water|drink|hydration/.test(q))
   answer="Keep water nearby and drink throughout the day. Your needs can vary with the weather and your activities.";
  else if(/sleep|rest|tired/.test(q))
@@ -604,14 +729,25 @@ function sendMessage(){
   answer="Try taking a calm break and talking with someone you trust. You don't have to manage difficult feelings alone.";
  let bot=document.createElement("div");
  bot.className="message bot";bot.textContent=answer;box.appendChild(bot);
- input.value="";box.scrollTop=box.scrollHeight;
+ input.value="";
+ box.scrollTop=box.scrollHeight;
 }
 document.getElementById("chatInput").addEventListener("keydown",e=>{
  if(e.key==="Enter")sendMessage();
 });
+
+/* STARTUP */
 document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
 applyProfile();
 render();
+renderRecipes();
+renderPlannerOptions();
+renderMealPlan();
+
+if(!read("fitai-onboarding-complete",false)){
+ openOnboarding();
+ store("fitai-onboarding-complete",true);
+}
 </script>
 </body>
 </html>
